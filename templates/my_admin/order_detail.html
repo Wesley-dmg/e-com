@@ -1,0 +1,87 @@
+{% extends 'include/base_admin.html' %}
+
+{% block title %}
+  Détails de la Commande
+{% endblock %}
+
+{% load static %}
+
+{% block content %}
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title mb-0">Détails de la Commande #{{ order.id }}</h4>
+            <div class="row mt-3">
+              <!-- Colonne de gauche pour les informations de l'utilisateur -->
+              <div class="col-md-4">
+                <h5>Informations de l'Utilisateur</h5>
+                <p><strong>Utilisateur :</strong> {{ order.user }}</p>
+                <p><strong>Note :</strong> {{ order.note }}</p>
+              </div>
+
+              <!-- Colonne de droite avec une grille à deux lignes : info commande et livraison -->
+              <div class="col-md-8">
+                <div class="row">
+                  <!-- Informations de la commande en haut à droite -->
+                  <div class="col-md-12">
+                    <h5>Informations de la Commande</h5>
+                    <p><strong>Total :</strong> {{ order.total_amount|floatformat:2 }} XOF</p>
+                    <p><strong>Date de Création :</strong> {{ order.created_at|date:"d/m/Y H:i" }}</p>
+                    <p><strong>Statut :</strong> {{ order.status }}</p>
+                  </div>
+
+                  <!-- Informations de livraison en bas à droite -->
+                  <div class="col-md-12 mt-4">
+                    <h5>Informations de Livraison</h5>
+                    {% if delivery_info %}
+                      <p><strong>Nom :</strong> {{ delivery_info.user.full_name }}</p>
+                      <p><strong>Téléphone :</strong> {{ delivery_info.user.phone_number }}</p>
+                      <p><strong>Adresse :</strong> {{ delivery_info.street }}, {{ delivery_info.city }}, {{ delivery_info.country }}</p>
+                    {% else %}
+                      <p>Aucune information de livraison disponible.</p>
+                    {% endif %}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h5 class="mt-4">Articles de la Commande</h5>
+            <div class="table-responsive mt-3">
+              <table class="table table-striped table-bordered">
+                <thead>
+                  <tr>
+                    <th>Produit</th>
+                    <th>Quantité</th>
+                    <th>Prix Unitaire</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for item in order_items %}
+                    <tr>
+                      <td>{{ item.product.name }}</td>
+                      <td>{{ item.quantity }}</td>
+                      <td>{{ item.product.price|floatformat:2 }} XOF</td>
+                      <td>{{ item.quantity * item.product.price|floatformat:2 }} XOF</td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Bouton pour générer la facture -->
+            <div class="mt-4">
+              <a href="
+              {% comment %} {% url 'my_admin:generate_invoice' order.id %} {% endcomment %}
+              " class="btn btn-primary">
+                Générer la Facture
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

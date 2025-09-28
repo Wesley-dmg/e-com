@@ -1,0 +1,101 @@
+{% extends 'include/base_admin.html' %}
+{% block title %}
+  Liste des Collections
+{% endblock %}
+{% load static %}
+{% block content %}
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title mb-0">Liste des Collections</h4>
+            <div class="table-responsive mt-3">
+              <table id="collectionTable" class="table table-striped table-bordered">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Image</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for collection in collections %}
+                    <tr>
+                      <td>{{ collection.id }}</td>
+                      <td>
+                        <a href="#" onclick="showDetails({{ collection.id }})">{{ collection.name }}</a>
+                      </td>
+                      <td>
+                        {% if collection.image %}
+                          <img src="{{ collection.image.url }}" alt="{{ collection.name }}" style="width: 50px; height: auto;">
+                        {% else %}
+                          Pas d'image
+                        {% endif %}
+                      </td>
+                      <td>
+                        <a href="{% url 'my_admin:collection_edit' collection.id %}" class="btn btn-outline-primary btn-sm"><i class="fas fa-edit"></i></a>
+                        <form action="{% url 'my_admin:collection_delete' collection.id %}" method="post" style="display:inline;">
+                          {% csrf_token %}
+                          <button type="submit" class="btn btn-outline-danger btn-sm" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cette collection ?');">
+                            <i class="fas fa-trash"></i>
+                          </button>
+                        </form>
+                      </td>
+                    </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="collectionModal" tabindex="-1" aria-labelledby="collectionModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="collectionModalLabel">Détails de la Collection</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p><strong>Nom :</strong> <span id="modal-collection-name"></span></p>
+          <p><strong>Image :</strong> <span id="modal-collection-image"></span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+{% endblock %}
+
+{% block js %}
+  <script src="https://cdn.datatables.net/1.11.3/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.11.3/js/dataTables.bootstrap4.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      $('#collectionTable').DataTable({
+        "language": {
+          "url": "//cdn.datatables.net/plug-ins/1.11.3/i18n/fr_fr.json"
+        }
+      });
+    });
+
+    function showDetails(id) {
+      var collections = {{ collections|safe }};
+      var collection = collections.find(c => c.id === id);
+      document.getElementById('modal-collection-name').textContent = collection.name;
+      var imageElement = document.getElementById('modal-collection-image');
+      if (collection.image) {
+        imageElement.innerHTML = '<img src="' + collection.image.url + '" alt="' + collection.name + '" style="width: 100%;">';
+      } else {
+        imageElement.textContent = 'Pas d\'image';
+      }
+      var collectionModal = new bootstrap.Modal(document.getElementById('collectionModal'));
+      collectionModal.show();
+    }
+  </script>
+{% endblock %}

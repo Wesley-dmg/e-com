@@ -1,0 +1,65 @@
+{% extends 'include/base_admin.html' %}
+{% block title %}
+  Modifier un Shopper
+{% endblock %}
+{% load static %}
+{% block css %}
+  <link rel="stylesheet" type="text/css" href="{% static 'my_admin/assets/libs/select2/dist/css/select2.min.css' %}" />
+  <link rel="stylesheet" type="text/css" href="{% static 'my_admin/assets/libs/jquery-minicolors/jquery.minicolors.css' %}" />
+  <link rel="stylesheet" type="text/css" href="{% static 'my_admin/assets/libs/bootstrap-datepicker/dist/css/bootstrap-datepicker.min.css' %}" />
+{% endblock %}
+{% block content %}
+  <div class="page-wrapper">
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <h5 class="card-title mb-0">Modifier un Shopper</h5>
+              <form method="post" action="{% url 'my_admin:shopper_edit' shopper.pk %}">
+                {% csrf_token %}
+                <div class="form-group mt-3">
+                  <label for="username">Nom d'utilisateur</label>
+                  <input type="text" class="form-control" id="username" name="username" value="{{ shopper.username }}" required />
+                </div>
+                <div class="form-group mt-3">
+                  <label for="phone_number">Numéro de Téléphone</label>
+                  <input type="text" class="form-control" id="phone_number" name="phone_number" value="{{ shopper.phone_number }}" required />
+                </div>
+                <div class="form-group mt-3">
+                  <label for="email">Email</label>
+                  <input type="email" class="form-control" id="email" name="email" value="{{ shopper.email }}" />
+                </div>
+                <div class="form-group mt-3">
+                  <label for="full_name">Nom Complet</label>
+                  <input type="text" class="form-control" id="full_name" name="full_name" value="{{ shopper.full_name }}" />
+                </div>
+                <div class="form-group mt-3">
+                  <label for="password">Mot de Passe</label>
+                  <input type="password" class="form-control" id="password" name="password" placeholder="Entrez un nouveau mot de passe si vous souhaitez le modifier" />
+                </div>
+                <div class="form-group mt-3">
+                  <label for="confirm_password">Confirmer le Mot de Passe</label>
+                  <input type="password" class="form-control" id="confirm_password" name="confirm_password" placeholder="Confirmez le nouveau mot de passe" />
+                </div>
+                <button type="submit" class="btn btn-primary mt-3">Modifier</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
+{% block js %}
+  <script src="{% static 'my_admin/assets/libs/select2/dist/js/select2.full.min.js' %}"></script>
+  <script src="{% static 'my_admin/assets/libs/jquery-minicolors/jquery.minicolors.min.js' %}"></script>
+  <script src="{% static 'my_admin/assets/libs/bootstrap-datepicker/dist/js/bootstrap-datepicker.min.js' %}"></script>
+  <script>
+    $('.select2').select2()
+    jQuery('.datepicker').datepicker({
+      autoclose: true,
+      todayHighlight: true
+    })
+  </script>
+{% endblock %}

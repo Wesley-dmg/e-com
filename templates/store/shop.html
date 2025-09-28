@@ -1,0 +1,202 @@
+{% extends 'include/base_store.html' %}
+{% load static %}
+{% block title %}
+  Boutique
+{% endblock %}
+{% block content %}
+  <!-- Breadcrumb Section Begin -->
+  <section class="breadcrumb-option">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="breadcrumb__text">
+            <h4>Boutique</h4>
+            <div class="breadcrumb__links">
+              <a href="{% url 'store:home' %}">Accueil</a>
+              <span>Boutique</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Breadcrumb Section End -->
+
+  <!-- Shop Section Begin -->
+  <section class="shop spad">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-3">
+          <div class="shop__sidebar">
+            <div class="shop__sidebar__search">
+              <form method="GET" action="{% url 'products:shop' %}">
+                <input type="text" name="search" placeholder="Search..." value="{{ search_query }}" />
+                <button type="submit"><span class="icon_search"></span></button>
+              </form>
+            </div>
+            <div class="shop__sidebar__accordion">
+              <div class="accordion" id="accordionExample">
+                <div class="card">
+                  <div class="card-heading">
+                    <a data-toggle="collapse" data-target="#collapseOne">Collections</a>
+                  </div>
+                  <div id="collapseOne" class="collapse show" data-parent="#accordionExample">
+                    <div class="card-body">
+                      <div class="shop__sidebar__categories">
+                        <ul class="nice-scroll">
+                          {% for collection in collections %}
+                            <li>
+                              <a href="?collection={{ collection.id }}&search={{ search_query }}&sort_by={{ sort_by }}&min_price={{ min_price }}&max_price={{ max_price }}">{{ collection.name }} ({{ collection.product_set.count }})</a>
+                            </li>
+                          {% endfor %}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card">
+                  <div class="card-heading">
+                    <a data-toggle="collapse" data-target="#collapseThree">Filtrer le prix</a>
+                  </div>
+                  <div id="collapseThree" class="collapse show" data-parent="#accordionExample">
+                    <div class="card-body">
+                      <div class="shop__sidebar__price">
+                        <ul>
+                          <li>
+                            <a href="?min_price=0&max_price=10000&search={{ search_query }}&sort_by={{ sort_by }}">0 - 10000</a>
+                          </li>
+                          <li>
+                            <a href="?min_price=10000&max_price=15000&search={{ search_query }}&sort_by={{ sort_by }}">10000 - 15000</a>
+                          </li>
+                          <li>
+                            <a href="?min_price=15000&max_price=20000&search={{ search_query }}&sort_by={{ sort_by }}">15000 - 20000</a>
+                          </li>
+                          <li>
+                            <a href="?min_price=20000&max_price=30000&search={{ search_query }}&sort_by={{ sort_by }}">20000 - 30000</a>
+                          </li>
+                          <li>
+                            <a href="?min_price=30000&max_price=10000000&search={{ search_query }}&sort_by={{ sort_by }}">30000 - plus</a>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {% comment %}
+                <div class="card">
+                  <div class="card-heading">
+                    <a data-toggle="collapse" data-target="#collapseSix">Tags</a>
+                  </div>
+
+                  <div id="collapseSix" class="collapse show" data-parent="#accordionExample">
+                    <div class="card-body">
+                      <div class="shop__sidebar__tags">
+                        <a href="#">Product</a>
+                        <a href="#">Bags</a>
+                        <a href="#">Shoes</a>
+                        <a href="#">Fashion</a>
+                        <a href="#">Clothing</a>
+                        <a href="#">Hats</a>
+                        <a href="#">Accessories</a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                {% endcomment %}
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-9">
+          <div class="shop__product__option">
+            <div class="row">
+              <div class="col-lg-6 col-md-6 col-sm-6">
+                <div class="shop__product__option__left">
+                  <p>Showing {{ page_obj.start_index }}–{{ page_obj.end_index }} of {{ page_obj.paginator.count }} results</p>
+                </div>
+              </div>
+              <div class="col-lg-6 col-md-6 col-sm-6">
+                <div class="shop__product__option__right">
+                  <p>Trier par:</p>
+                  <form method="GET" action="{% url 'products:shop' %}">
+                    <select name="sort_by" onchange="this.form.submit()">
+                      {% if sort_by == 'default' %}
+                        <option value="default" selected>Défaut</option>
+                      {% endif %}
+                      {% if sort_by == 'price_asc' %}
+                        <option value="price_asc" selected>Prix ​​Croissant</option>
+                      {% endif %}
+                      {% if sort_by == 'price_desc' %}
+                        <option value="price_desc" selected>Price:​Décroissant</option>
+                      {% endif %}
+                    </select>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            {% for product in products %}
+              <div class="col-lg-4 col-md-6 col-sm-6">
+                <div class="product__item">
+                  <div class="product__item__pic set-bg" data-setbg="{{ product.image.url }}">
+                    {% comment %}
+                    <ul class="product__hover">
+                      <li>
+                        <a href="#"><img src="{% static 'store/img/icon/heart.png' %}" alt="" /></a>
+                      </li>
+                      <li>
+                        <a href="#"><img src="{% static 'store/img/icon/compare.png' %}" alt="" /> <span>Compare</span></a>
+                      </li>
+                      <li>
+                        <a href="{% url 'products:product_detail' product.id %}"><img src="{% static 'store/img/icon/search.png' %}" alt="" /></a>
+                      </li>
+                    </ul>
+                    {% endcomment %}
+                  </div>
+                  <div class="product__item__text">
+                    <h6>{{ product.name }}</h6>
+                    <a href="{% url 'products:product_detail' product.id %}" class="btn">Voir les détails</a>
+                    <div class="rating">
+                      {% for star in product.rating %}
+                        <i class="fa fa-star{% if not star %}-o{% endif %}"></i>
+                      {% endfor %}
+                    </div>
+                    <h5>{{ product.price|floatformat:0 }} XOF</h5>
+                    <form class="add-to-cart-form" data-url="{% url 'carts:add_to_cart' product.id %}" method="post">
+                      {% csrf_token %}
+                      <input type="button" value="+ ajouter au panier" class="btn add-cart" />
+                    </form>
+                    <div class="flash-message"></div>
+                  </div>
+                </div>
+              </div>
+            {% endfor %}
+          </div>
+          <div class="row">
+            <div class="col-lg-12">
+              <div class="product__pagination">
+                {% if products.has_previous %}
+                  <a href="?page={{ products.previous_page_number }}&sort_by={{ sort_by }}&collection={{ collection_id }}&search={{ search_query }}&min_price={{ min_price }}&max_price={{ max_price }}">&laquo;</a>
+                {% endif %}
+                {% for num in products.paginator.page_range %}
+                  {% if products.number == num %}
+                    <a class="active" href="?page={{ num }}&sort_by={{ sort_by }}&collection={{ collection_id }}&search={{ search_query }}&min_price={{ min_price }}&max_price={{ max_price }}">{{ num }}</a>
+                  {% else %}
+                    <a href="?page={{ num }}&sort_by={{ sort_by }}&collection={{ collection_id }}&search={{ search_query }}&min_price={{ min_price }}&max_price={{ max_price }}">{{ num }}</a>
+                  {% endif %}
+                {% endfor %}
+                {% if products.has_next %}
+                  <a href="?page={{ products.next_page_number }}&sort_by={{ sort_by }}&collection={{ collection_id }}&search={{ search_query }}&min_price={{ min_price }}&max_price={{ max_price }}">&raquo;</a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Shop Section End -->
+{% endblock %}

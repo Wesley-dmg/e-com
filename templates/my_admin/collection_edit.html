@@ -1,0 +1,32 @@
+{% extends 'include/base_admin.html' %}
+{% block title %}
+  Modifier la Collection
+{% endblock %}
+{% block content %}
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-12">
+        <div class="card">
+          <div class="card-body">
+            <h4 class="card-title mb-0">Modifier la Collection</h4>
+            <form action="{% url 'my_admin:collection_edit' collection.id %}" method="post" enctype="multipart/form-data">
+              {% csrf_token %}
+              <div class="form-group">
+                <label for="name">Nom de la Collection</label>
+                <input type="text" class="form-control" id="name" name="name" value="{{ collection.name }}" required>
+              </div>
+              <div class="form-group">
+                <label for="image">Image de la Collection</label>
+                <input type="file" class="form-control" id="image" name="image">
+                {% if collection.image %}
+                  <img src="{{ collection.image.url }}" alt="{{ collection.name }}" style="width: 100px; height: auto;">
+                {% endif %}
+              </div>
+              <button type="submit" class="btn btn-primary">Modifier</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

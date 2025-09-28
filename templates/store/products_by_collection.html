@@ -1,0 +1,72 @@
+{% extends 'include/base_store.html' %}
+{% load static %}
+{% block title %}
+  Produits par Collection
+{% endblock %}
+{% block content %}
+  <section class="product spad">
+    <div class="container">
+      <!-- Collection Details -->
+      <div class="collection-details mb-4">
+        <h4>{{ collection.name }}</h4>
+        {% comment %}
+        <p>
+          <strong>Description:</strong> {{ collection.description }}
+        </p>
+        <p>
+          <strong>Nombre de produits:</strong> {{ products|length }}
+        </p>
+        {% endcomment %}
+      </div>
+
+      <!-- Products List -->
+      <div class="row product__filter">
+        {% if products %}
+          {% for product in products %}
+            <div class="col-lg-4 col-md-6 col-sm-6">
+              <div class="product__item">
+                <div class="product__item__pic set-bg" data-setbg="{{ product.image.url }}">
+                  {% comment %} <ul class="product__hover">
+                    <li>
+                      <a href="#"><img src="{% static 'store/img/icon/heart.png' %}" alt="" /></a>
+                    </li>
+                    <li>
+                      <a href="#"><img src="{% static 'store/img/icon/compare.png' %}" alt="" /> <span>Compare</span></a>
+                    </li>
+                    <li>
+                      <a href="{% url 'products:product_detail' product.id %}"><img src="{% static 'store/img/icon/search.png' %}" alt="" /></a>
+                    </li>
+                  </ul> {% endcomment %}
+                </div>
+                <div class="product__item__text">
+                  <h6>{{ product.name }}</h6>
+                  <a href="{% url 'products:product_detail' product.id %}" class="btn">Voir les détails</a>
+                  <div class="rating">
+                    {% for star in product.rating %}
+                      <i class="fa fa-star{% if not star %}-o{% endif %}"></i>
+                    {% endfor %}
+                  </div>
+                  <h5>{{ product.price|floatformat:0 }} XOF</h5>
+                  <form class="add-to-cart-form" data-url="{% url 'carts:add_to_cart' product.id %}" method="post">
+                    {% csrf_token %}
+                    <input type="button" value="+ ajouter au panier" class="btn add-cart" />
+                  </form>
+                  <div class="flash-message"></div>
+                  {% comment %}
+                  <div class="product__color__select">
+                    <label for="pc-{{ forloop.counter0 }}"><input type="radio" id="pc-{{ forloop.counter0 }}" /></label>
+                    <label class="active black" for="pc-{{ forloop.counter0 }}"><input type="radio" id="pc-{{ forloop.counter0 }}" /></label>
+                    <label class="grey" for="pc-{{ forloop.counter0 }}"><input type="radio" id="pc-{{ forloop.counter0 }}" /></label>
+                  </div>
+                  {% endcomment %}
+                </div>
+              </div>
+            </div>
+          {% endfor %}
+        {% else %}
+          <p>Aucun produit trouvé dans cette collection.</p>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+{% endblock %}

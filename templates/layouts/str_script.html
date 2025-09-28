@@ -1,0 +1,134 @@
+{% load static %}
+
+<!-- Js Plugins -->
+<script src="{% static 'store/js/jquery-3.3.1.min.js' %}"></script>
+<script src="{% static 'store/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'store/js/jquery.nice-select.min.js' %}"></script>
+<script src="{% static 'store/js/jquery.nicescroll.min.js' %}"></script>
+<script src="{% static 'store/js/jquery.magnific-popup.min.js' %}"></script>
+<script src="{% static 'store/js/jquery.countdown.min.js' %}"></script>
+<script src="{% static 'store/js/jquery.slicknav.js' %}"></script>
+<script src="{% static 'store/js/mixitup.min.js' %}"></script>
+<script src="{% static 'store/js/owl.carousel.min.js' %}"></script>
+<script src="{% static 'store/js/main.js' %}"></script>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+{% comment %} <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    // Fonction pour gérer l'ajout au panier
+    function addToCart(form) {
+      const url = form.getAttribute('data-url')
+      const formData = new FormData(form)
+  
+      fetch(url, {
+        method: 'POST',
+        body: formData,
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest' // Indiquer que c'est une requête AJAX
+        }
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.message) {
+            // Affiche un message de succès
+            alert(data.message)
+  
+            // Met à jour dynamiquement le nombre total d'articles dans le panier
+            document.querySelector('.header__nav__option span').textContent = data.cart_total_items
+  
+            // Met à jour dynamiquement le prix total du panier
+            document.querySelector('.header__nav__option .price').textContent = `${data.cart_total_price} XOF`
+          } else {
+            // Affiche un message d'erreur en cas d'échec
+            alert('Une erreur est survenue. Veuillez réessayer.')
+          }
+        })
+        .catch((error) => {
+          console.error('Erreur:', error)
+          alert("Une erreur est survenue lors de l'ajout au panier.")
+        })
+    }
+  
+    // Ajoute un écouteur d'événements pour chaque formulaire
+    document.querySelectorAll('.add-to-cart-form').forEach((form) => {
+      form.querySelector('input[type="button"]').addEventListener('click', function () {
+        addToCart(form)
+      })
+    })
+  })
+</script> {% endcomment %}
+
+<script>
+  $(document).ready(function () {
+    $('.add-cart').click(function (e) {
+      e.preventDefault() // Empêche le rechargement de la page
+      var form = $(this).closest('.add-to-cart-form') // Récupère le formulaire parent
+      var url = form.data('url') // Récupère l'URL d'action du formulaire
+  
+      $.ajax({
+        type: 'POST',
+        url: url,
+        data: form.serialize(), // Sérialise les données du formulaire
+        success: function (response) {
+          // Affiche le message flash dans le div dédié
+          $('.flash-message').html('<div class="alert alert-success">Produit ajouté au panier.</div>')
+  
+          // Cache le message après 1 seconde
+          setTimeout(function () {
+            $('.flash-message').html('')
+          }, 1000)
+        },
+        error: function (response) {
+          // Affiche un message d'erreur en cas de problème
+          $('.flash-message').html('<div class="alert alert-danger">Une erreur est survenue.</div>')
+          setTimeout(function () {
+            $('.flash-message').html('')
+          }, 2000)
+        }
+      })
+    })
+  })
+</script>
+{% comment %}
+<script>
+  $(document).ready(function () {
+    $('.add-cart').click(function (e) {
+      e.preventDefault() // Empêche le rechargement de la page
+      var form = $(this).closest('.add-to-cart-form') // Récupère le formulaire parent
+      var url = form.data('url') // Récupère l'URL d'action du formulaire
+  
+      $.ajax({
+        type: 'POST',
+        url: url,
+        data: form.serialize(), // Sérialise les données du formulaire
+        success: function (response) {
+          // Vérifie si la réponse contient une clé 'error'
+          if (response.error) {
+            // Affiche le message d'erreur en cas de problème
+            $('.flash-message').html('<div class="alert alert-danger">' + response.error + '</div>')
+          } else {
+            // Affiche le message flash en cas de succès
+            $('.flash-message').html('<div class="alert alert-success">' + response.message + '</div>')
+  
+            // Met à jour les informations du panier (si nécessaire)
+            $('.cart-total-items').text(response.cart_total_items)
+            $('.cart-total-price').text(response.cart_total_price + ' XOF')
+          }
+  
+          // Cache le message après 1 seconde
+          setTimeout(function () {
+            $('.flash-message').html('')
+          }, 1000)
+        },
+        error: function (response) {
+          // Affiche un message d'erreur en cas de problème de requête
+          $('.flash-message').html('<div class="alert alert-danger">Une erreur est survenue.</div>')
+          setTimeout(function () {
+            $('.flash-message').html('')
+          }, 2000)
+        }
+      })
+    })
+  })
+</script> {% endcomment %}
